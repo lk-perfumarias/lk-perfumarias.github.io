@@ -1,5 +1,5 @@
 /* Guarda só a casca do aplicativo, para abrir sem internet. Os dados nunca passam por aqui. */
-const CACHE='lk-614a408a',CASCA=['./','icone-180.png','icone-192.png','app.webmanifest'];
+const CACHE='lk-5ab41ba9',CASCA=['./','icone-180.png','icone-192.png','app.webmanifest'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CASCA)))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(l=>Promise.all(l.filter(k=>k.startsWith('lk-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET')return;
